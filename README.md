@@ -1,15 +1,12 @@
-Welcome to your new dbt project!
+# sampledata_dbt
 
-### Using the starter project
+Proyecto dbt (dbt-duckdb + MotherDuck) sobre los datos de Airbyte Sample Data.
 
-Try running the following commands:
-- dbt run
-- dbt test
+- **Modelo:** Star Schema (`fct_purchases` + `dim_users`, `dim_products`, `dim_date`).
+- **Capas:** staging → intermediate → marts.
+- **Siguiente fuente:** `exchange_rates` (Frankfurter) como `dim_exchange_rates`.
 
-
-### Resources:
-- Learn more about dbt [in the docs](https://docs.getdbt.com/docs/introduction)
-- Check out [Discourse](https://discourse.getdbt.com/) for commonly asked questions and answers
-- Join the [chat](https://community.getdbt.com/) on Slack for live discussions and support
-- Find [dbt events](https://events.getdbt.com) near you
-- Check out [the blog](https://blog.getdbt.com/) for the latest news on dbt's development and best practices
+## Ejecutar
+export MOTHERDUCK_TOKEN="..."
+dbt run
+dbt docs generate && dbt docs serve

@@ -1,0 +1,138 @@
+[0m13:11:18  Running with dbt=1.12.7
+[0m13:11:18  Registered adapter: duckdb=1.11.1
+[0m13:11:18  Unable to do partial parsing because profile has changed
+[0m13:11:18  Unable to do partial parsing because a project config has changed
+[0m13:11:21  [[33mWARNING[0m][MissingArgumentsPropertyInGenericTestDeprecation]: Deprecated
+functionality
+Found top-level arguments to test `accepted_values` defined on 'dim_users' in
+package 'sampledata_dbt' (models/marts/_marts_models.yml). Arguments to generic
+tests should be nested under the `arguments` property.
+[0m13:11:22  Found 12 models, 44 data tests, 4 sources, 833 macros
+[0m13:11:22  
+[0m13:11:22  Concurrency: 4 threads (target='dev')
+[0m13:11:22  
+[0m13:11:26  1 of 56 START sql view model main_staging.stg_bundesbank_exchange_rates ........ [RUN]
+[0m13:11:26  3 of 56 START sql view model main_staging.stg_purchases ........................ [RUN]
+[0m13:11:26  4 of 56 START sql view model main_staging.stg_users ............................ [RUN]
+[0m13:11:26  2 of 56 START sql view model main_staging.stg_products ......................... [RUN]
+[0m13:11:28  2 of 56 OK created sql view model main_staging.stg_products .................... [[32mOK[0m in 1.48s]
+[0m13:11:28  4 of 56 OK created sql view model main_staging.stg_users ....................... [[32mOK[0m in 1.49s]
+[0m13:11:28  3 of 56 OK created sql view model main_staging.stg_purchases ................... [[32mOK[0m in 1.49s]
+[0m13:11:28  1 of 56 OK created sql view model main_staging.stg_bundesbank_exchange_rates ... [[32mOK[0m in 1.49s]
+[0m13:11:28  5 of 56 START test dbt_expectations_expect_column_values_to_be_between_stg_products_list_price__0  [RUN]
+[0m13:11:28  6 of 56 START test not_null_stg_products_product_id ............................ [RUN]
+[0m13:11:28  7 of 56 START test unique_stg_products_product_id .............................. [RUN]
+[0m13:11:28  8 of 56 START test dbt_expectations_expect_column_values_to_be_between_stg_users_age__120__0  [RUN]
+[0m13:11:28  6 of 56 PASS not_null_stg_products_product_id .................................. [[32mPASS[0m in 0.70s]
+[0m13:11:28  9 of 56 START test dbt_expectations_expect_table_row_count_to_be_between_stg_users_1000000__1  [RUN]
+[0m13:11:28  5 of 56 PASS dbt_expectations_expect_column_values_to_be_between_stg_products_list_price__0  [[32mPASS[0m in 0.72s]
+[0m13:11:28  7 of 56 PASS unique_stg_products_product_id .................................... [[32mPASS[0m in 0.72s]
+[0m13:11:28  8 of 56 PASS dbt_expectations_expect_column_values_to_be_between_stg_users_age__120__0  [[32mPASS[0m in 0.72s]
+[0m13:11:28  10 of 56 START test not_null_stg_users_user_id ................................. [RUN]
+[0m13:11:28  11 of 56 START test unique_stg_users_user_id ................................... [RUN]
+[0m13:11:28  12 of 56 START test dbt_expectations_expect_column_values_to_be_between_stg_bundesbank_exchange_rates_rate__20000__1000  [RUN]
+[0m13:11:29  9 of 56 PASS dbt_expectations_expect_table_row_count_to_be_between_stg_users_1000000__1  [[32mPASS[0m in 0.56s]
+[0m13:11:29  13 of 56 START test dbt_expectations_expect_table_row_count_to_be_between_stg_bundesbank_exchange_rates_10000__1  [RUN]
+[0m13:11:29  10 of 56 PASS not_null_stg_users_user_id ....................................... [[32mPASS[0m in 0.56s]
+[0m13:11:29  11 of 56 PASS unique_stg_users_user_id ......................................... [[32mPASS[0m in 0.55s]
+[0m13:11:29  12 of 56 PASS dbt_expectations_expect_column_values_to_be_between_stg_bundesbank_exchange_rates_rate__20000__1000  [[32mPASS[0m in 0.55s]
+[0m13:11:29  14 of 56 START test not_null_stg_bundesbank_exchange_rates_rate ................ [RUN]
+[0m13:11:29  15 of 56 START test not_null_stg_bundesbank_exchange_rates_rate_date ........... [RUN]
+[0m13:11:29  16 of 56 START test not_null_stg_purchases_product_id .......................... [RUN]
+[0m13:11:29  13 of 56 PASS dbt_expectations_expect_table_row_count_to_be_between_stg_bundesbank_exchange_rates_10000__1  [[32mPASS[0m in 0.56s]
+[0m13:11:29  17 of 56 START test not_null_stg_purchases_purchase_id ......................... [RUN]
+[0m13:11:29  14 of 56 PASS not_null_stg_bundesbank_exchange_rates_rate ...................... [[32mPASS[0m in 0.55s]
+[0m13:11:29  18 of 56 START test not_null_stg_purchases_user_id ............................. [RUN]
+[0m13:11:29  15 of 56 PASS not_null_stg_bundesbank_exchange_rates_rate_date ................. [[32mPASS[0m in 0.55s]
+[0m13:11:29  16 of 56 PASS not_null_stg_purchases_product_id ................................ [[32mPASS[0m in 0.55s]
+[0m13:11:29  19 of 56 START test unique_stg_bundesbank_exchange_rates_rate_date ............. [RUN]
+[0m13:11:29  20 of 56 START test unique_stg_purchases_purchase_id ........................... [RUN]
+[0m13:11:30  17 of 56 PASS not_null_stg_purchases_purchase_id ............................... [[32mPASS[0m in 0.96s]
+[0m13:11:30  21 of 56 START sql table model main_marts.dim_products ......................... [RUN]
+[0m13:11:31  18 of 56 PASS not_null_stg_purchases_user_id ................................... [[32mPASS[0m in 1.19s]
+[0m13:11:31  22 of 56 START sql view model main_intermediate.int_users_enriched ............. [RUN]
+[0m13:11:31  19 of 56 PASS unique_stg_bundesbank_exchange_rates_rate_date ................... [[32mPASS[0m in 1.18s]
+[0m13:11:31  20 of 56 PASS unique_stg_purchases_purchase_id ................................. [[32mPASS[0m in 1.17s]
+[0m13:11:31  23 of 56 START sql view model main_intermediate.int_purchases_enriched ......... [RUN]
+[0m13:11:32  21 of 56 OK created sql table model main_marts.dim_products .................... [[32mOK[0m in 1.35s]
+[0m13:11:32  24 of 56 START test accepted_values_dim_products_price_tier__Bajo__Medio__Alto . [RUN]
+[0m13:11:32  22 of 56 OK created sql view model main_intermediate.int_users_enriched ........ [[32mOK[0m in 1.10s]
+[0m13:11:32  25 of 56 START test not_null_dim_products_product_key .......................... [RUN]
+[0m13:11:32  23 of 56 OK created sql view model main_intermediate.int_purchases_enriched .... [[32mOK[0m in 1.09s]
+[0m13:11:32  26 of 56 START test unique_dim_products_product_key ............................ [RUN]
+[0m13:11:32  27 of 56 START test not_null_int_users_enriched_user_id ........................ [RUN]
+[0m13:11:32  24 of 56 PASS accepted_values_dim_products_price_tier__Bajo__Medio__Alto ....... [[32mPASS[0m in 0.56s]
+[0m13:11:32  25 of 56 PASS not_null_dim_products_product_key ................................ [[32mPASS[0m in 0.56s]
+[0m13:11:32  29 of 56 START test not_null_int_purchases_enriched_date_key ................... [RUN]
+[0m13:11:32  28 of 56 START test unique_int_users_enriched_user_id .......................... [RUN]
+[0m13:11:32  27 of 56 PASS not_null_int_users_enriched_user_id .............................. [[32mPASS[0m in 0.56s]
+[0m13:11:32  26 of 56 PASS unique_dim_products_product_key .................................. [[32mPASS[0m in 0.56s]
+[0m13:11:32  30 of 56 START test not_null_int_purchases_enriched_purchase_id ................ [RUN]
+[0m13:11:32  31 of 56 START test unique_int_purchases_enriched_purchase_id .................. [RUN]
+[0m13:11:33  29 of 56 PASS not_null_int_purchases_enriched_date_key ......................... [[32mPASS[0m in 0.57s]
+[0m13:11:33  28 of 56 PASS unique_int_users_enriched_user_id ................................ [[32mPASS[0m in 0.56s]
+[0m13:11:33  30 of 56 PASS not_null_int_purchases_enriched_purchase_id ...................... [[32mPASS[0m in 0.54s]
+[0m13:11:33  32 of 56 START sql table model main_marts.dim_users ............................ [RUN]
+[0m13:11:33  31 of 56 PASS unique_int_purchases_enriched_purchase_id ........................ [[32mPASS[0m in 0.54s]
+[0m13:11:33  34 of 56 START sql table model main_marts.fct_purchases ........................ [RUN]
+[0m13:11:33  33 of 56 START sql table model main_marts.dim_date ............................. [RUN]
+[0m13:11:34  32 of 56 OK created sql table model main_marts.dim_users ....................... [[32mOK[0m in 1.31s]
+[0m13:11:34  33 of 56 OK created sql table model main_marts.dim_date ........................ [[32mOK[0m in 1.30s]
+[0m13:11:34  34 of 56 OK created sql table model main_marts.fct_purchases ................... [[32mOK[0m in 1.31s]
+[0m13:11:34  35 of 56 START test accepted_values_dim_users_age_group__Menor_de_18__18_29__30_44__45_59__60_  [RUN]
+[0m13:11:34  36 of 56 START test not_null_dim_users_user_key ................................ [RUN]
+[0m13:11:34  37 of 56 START test unique_dim_users_user_key .................................. [RUN]
+[0m13:11:34  38 of 56 START test not_null_dim_date_date_key ................................. [RUN]
+[0m13:11:35  38 of 56 PASS not_null_dim_date_date_key ....................................... [[32mPASS[0m in 0.55s]
+[0m13:11:35  37 of 56 PASS unique_dim_users_user_key ........................................ [[32mPASS[0m in 0.56s]
+[0m13:11:35  35 of 56 PASS accepted_values_dim_users_age_group__Menor_de_18__18_29__30_44__45_59__60_  [[32mPASS[0m in 0.58s]
+[0m13:11:35  36 of 56 PASS not_null_dim_users_user_key ...................................... [[32mPASS[0m in 0.58s]
+[0m13:11:35  39 of 56 START test unique_dim_date_date_key ................................... [RUN]
+[0m13:11:35  40 of 56 START test assert_fact_matches_completed_purchases .................... [RUN]
+[0m13:11:35  41 of 56 START test assert_purchases_have_positive_price ....................... [RUN]
+[0m13:11:35  42 of 56 START test dbt_expectations_expect_column_values_to_be_between_fct_purchases_price__0  [RUN]
+[0m13:11:35  39 of 56 PASS unique_dim_date_date_key ......................................... [[32mPASS[0m in 0.55s]
+[0m13:11:35  43 of 56 START test not_null_fct_purchases_purchase_id ......................... [RUN]
+[0m13:11:35  40 of 56 PASS assert_fact_matches_completed_purchases .......................... [[32mPASS[0m in 0.56s]
+[0m13:11:35  42 of 56 PASS dbt_expectations_expect_column_values_to_be_between_fct_purchases_price__0  [[32mPASS[0m in 0.56s]
+[0m13:11:35  41 of 56 PASS assert_purchases_have_positive_price ............................. [[32mPASS[0m in 0.57s]
+[0m13:11:35  44 of 56 START test relationships_fct_purchases_date_key__date_key__ref_dim_date_  [RUN]
+[0m13:11:35  45 of 56 START test relationships_fct_purchases_product_key__product_key__ref_dim_products_  [RUN]
+[0m13:11:35  46 of 56 START test relationships_fct_purchases_user_key__user_key__ref_dim_users_  [RUN]
+[0m13:11:36  43 of 56 PASS not_null_fct_purchases_purchase_id ............................... [[32mPASS[0m in 0.57s]
+[0m13:11:36  47 of 56 START test unique_fct_purchases_purchase_id ........................... [RUN]
+[0m13:11:36  44 of 56 PASS relationships_fct_purchases_date_key__date_key__ref_dim_date_ .... [[32mPASS[0m in 0.56s]
+[0m13:11:36  48 of 56 START sql table model main_marts.dim_exchange_rates ................... [RUN]
+[0m13:11:36  45 of 56 PASS relationships_fct_purchases_product_key__product_key__ref_dim_products_  [[32mPASS[0m in 0.55s]
+[0m13:11:36  46 of 56 PASS relationships_fct_purchases_user_key__user_key__ref_dim_users_ ... [[32mPASS[0m in 0.55s]
+[0m13:11:36  47 of 56 PASS unique_fct_purchases_purchase_id ................................. [[32mPASS[0m in 0.53s]
+[0m13:11:37  48 of 56 OK created sql table model main_marts.dim_exchange_rates .............. [[32mOK[0m in 1.29s]
+[0m13:11:37  52 of 56 START test relationships_dim_exchange_rates_date_key__date_key__ref_dim_date_  [RUN]
+[0m13:11:37  51 of 56 START test not_null_dim_exchange_rates_rate_pyg_per_usd ............... [RUN]
+[0m13:11:37  49 of 56 START test assert_rate_not_stale ...................................... [RUN]
+[0m13:11:37  50 of 56 START test not_null_dim_exchange_rates_date_key ....................... [RUN]
+[0m13:11:38  51 of 56 PASS not_null_dim_exchange_rates_rate_pyg_per_usd ..................... [[32mPASS[0m in 0.56s]
+[0m13:11:38  50 of 56 PASS not_null_dim_exchange_rates_date_key ............................. [[32mPASS[0m in 0.55s]
+[0m13:11:38  53 of 56 START test unique_dim_exchange_rates_date_key ......................... [RUN]
+[0m13:11:38  49 of 56 PASS assert_rate_not_stale ............................................ [[32mPASS[0m in 0.57s]
+[0m13:11:38  52 of 56 PASS relationships_dim_exchange_rates_date_key__date_key__ref_dim_date_  [[32mPASS[0m in 0.58s]
+[0m13:11:38  53 of 56 PASS unique_dim_exchange_rates_date_key ............................... [[32mPASS[0m in 0.52s]
+[0m13:11:38  54 of 56 START sql table model main_marts.rpt_purchases ........................ [RUN]
+[0m13:11:40  54 of 56 OK created sql table model main_marts.rpt_purchases ................... [[32mOK[0m in 1.28s]
+[0m13:11:40  56 of 56 START test unique_rpt_purchases_purchase_id ........................... [RUN]
+[0m13:11:40  55 of 56 START test not_null_rpt_purchases_purchase_id ......................... [RUN]
+[0m13:11:40  56 of 56 PASS unique_rpt_purchases_purchase_id ................................. [[32mPASS[0m in 0.52s]
+[0m13:11:40  55 of 56 PASS not_null_rpt_purchases_purchase_id ............................... [[32mPASS[0m in 0.52s]
+[0m13:11:40  
+[0m13:11:40  Finished running 6 table models, 44 data tests, 6 view models in 0 hours 0 minutes and 18.48 seconds (18.48s).
+[0m13:11:40  
+[0m13:11:40  [32mCompleted successfully[0m
+[0m13:11:40  
+[0m13:11:40  Done. PASS=56 WARN=0 ERROR=0 SKIP=0 NO-OP=0 REUSED=0 TOTAL=56
+[0m13:11:40  [[33mWARNING[0m][DeprecationsSummary]: Deprecated functionality
+Summary of encountered deprecations:
+- MissingArgumentsPropertyInGenericTestDeprecation: 12 occurrences
+To see all deprecation instances instead of just the first occurrence of each,
+run command again with the `--show-all-deprecations` flag. You may also need to
+run with `--no-partial-parse` as some deprecations are only encountered during
+parsing.

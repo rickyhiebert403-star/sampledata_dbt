@@ -87,3 +87,29 @@ models:
         description: "Bandera: verdadero si la compra fue devuelta."
       - name: hours_to_purchase
         description: "Horas entre agregar al carrito y comprar."
+  - name: dim_exchange_rates
+    description: "Dimensión de tipo de cambio. Una fila por día, con la última tasa conocida arrastrada."
+    columns:
+      - name: date_key
+        description: "Fecha AAAAMMDD; une con dim_date y fct_purchases."
+        tests:
+          - unique
+          - not_null
+          - relationships:
+              to: ref('dim_date')
+              field: date_key
+      - name: rate_pyg_per_usd
+        description: "Guaraníes por dólar vigentes ese día."
+        tests:
+          - not_null
+      - name: is_carried_forward
+        description: "Verdadero si la tasa viene de un día anterior."
+
+  - name: rpt_purchases
+    description: "Vista plana de compras con atributos de usuario, producto, fecha y tipo de cambio. Consumida por Metabase."
+    columns:
+      - name: purchase_id
+        description: "Identificador de la compra."
+        tests: [unique, not_null]
+      - name: price_pyg
+        description: "Precio convertido a guaraníes con la tasa del día de compra."        

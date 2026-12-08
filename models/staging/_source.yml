@@ -9,3 +9,4 @@ sources:
       - name: users
       - name: products
       - name: purchases
+      - name: bundesbank_exchange_rates

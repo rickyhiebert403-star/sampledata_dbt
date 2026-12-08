@@ -64,3 +64,20 @@ models:
         description: "Momento de la compra. Es nulo si el producto no se llegó a comprar."
       - name: returned_at
         description: "Momento de la devolución. Es nulo si no hubo devolución."
+  - name: stg_bundesbank_exchange_rates
+    description: "Tipo de cambio diario PYG por USD del Bundesbank. Solo días con observación."
+    tests:
+      - dbt_expectations.expect_table_row_count_to_be_between:
+          min_value: 1
+          max_value: 10000
+    columns:
+      - name: rate_date
+        description: "Fecha de la observación (clave primaria)."
+        tests: [unique, not_null]
+      - name: rate
+        description: "Guaraníes por 1 dólar (valor medio)."
+        tests:
+          - not_null
+          - dbt_expectations.expect_column_values_to_be_between:
+              min_value: 1000
+              max_value: 20000

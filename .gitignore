@@ -3,3 +3,8 @@ target/
 dbt_packages/
 logs/
 .env
+.env
+__pycache__
+*.pyc
+.venv/
+__pycache__/

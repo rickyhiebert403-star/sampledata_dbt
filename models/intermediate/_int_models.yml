@@ -1,0 +1,32 @@
+version: 2
+
+models:
+  - name: int_users_enriched
+    description: "Usuarios con la dirección extraída del JSON y un rango de edad calculado."
+    columns:
+      - name: user_id
+        description: "Identificador del usuario (clave primaria)."
+        tests:
+          - unique
+          - not_null
+      - name: age_group
+        description: "Rango de edad: Menor de 18, 18-29, 30-44, 45-59 o 60+."
+      - name: country
+        description: "País del usuario, extraído de la dirección."
+
+  - name: int_purchases_enriched
+    description: "Compras concretadas (purchased_at no nulo), con precio del producto, bandera de devolución y llave de fecha."
+    columns:
+      - name: purchase_id
+        description: "Identificador de la compra (clave primaria)."
+        tests:
+          - unique
+          - not_null
+      - name: date_key
+        description: "Fecha de compra en formato AAAAMMDD, para unir con dim_date."
+        tests:
+          - not_null
+      - name: price
+        description: "Precio del producto comprado."
+      - name: is_returned
+        description: "Verdadero si la compra fue devuelta."

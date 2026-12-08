@@ -1,0 +1,89 @@
+version: 2
+
+models:
+  - name: dim_users
+    description: "Dimensión de usuarios del Star Schema. Una fila por usuario."
+    columns:
+      - name: user_key
+        description: "Llave sustituta del usuario (hash del user_id). Clave primaria."
+        tests:
+          - unique
+          - not_null
+      - name: user_id
+        description: "Identificador del usuario en el origen."
+      - name: age_group
+        description: "Rango de edad del usuario."
+        tests:
+          - accepted_values:
+              values: ['Menor de 18', '18-29', '30-44', '45-59', '60+']
+      - name: country
+        description: "País del usuario."
+
+  - name: dim_products
+    description: "Dimensión de productos del Star Schema. Una fila por producto."
+    columns:
+      - name: product_key
+        description: "Llave sustituta del producto (hash del product_id). Clave primaria."
+        tests:
+          - unique
+          - not_null
+      - name: make
+        description: "Marca del vehículo."
+      - name: list_price
+        description: "Precio de lista."
+      - name: price_tier
+        description: "Segmento de precio calculado por terciles: Bajo, Medio o Alto."
+        tests:
+          - accepted_values:
+              values: ['Bajo', 'Medio', 'Alto']
+
+  - name: dim_date
+    description: "Dimensión calendario que cubre desde la primera hasta la última fecha de compra. Una fila por día."
+    columns:
+      - name: date_key
+        description: "Fecha en formato AAAAMMDD. Clave primaria."
+        tests:
+          - unique
+          - not_null
+      - name: full_date
+        description: "Fecha como tipo date."
+      - name: is_weekend
+        description: "Verdadero si el día es sábado o domingo."
+
+  - name: fct_purchases
+    description: >
+      Tabla de hechos del Star Schema. Una fila por compra concretada.
+      Se une a dim_users, dim_products y dim_date por sus llaves.
+    columns:
+      - name: purchase_id
+        description: "Identificador de la compra (clave primaria del hecho)."
+        tests:
+          - unique
+          - not_null
+      - name: user_key
+        description: "Llave foránea a dim_users."
+        tests:
+          - relationships:
+              to: ref('dim_users')
+              field: user_key
+      - name: product_key
+        description: "Llave foránea a dim_products."
+        tests:
+          - relationships:
+              to: ref('dim_products')
+              field: product_key
+      - name: date_key
+        description: "Llave foránea a dim_date (fecha de compra)."
+        tests:
+          - relationships:
+              to: ref('dim_date')
+              field: date_key
+      - name: price
+        description: "Medida: precio de la compra (en la moneda del origen, asumida USD)."
+        tests:
+          - dbt_expectations.expect_column_values_to_be_between:
+              min_value: 0
+      - name: is_returned
+        description: "Bandera: verdadero si la compra fue devuelta."
+      - name: hours_to_purchase
+        description: "Horas entre agregar al carrito y comprar."

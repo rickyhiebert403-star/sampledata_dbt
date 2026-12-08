@@ -1,0 +1,66 @@
+version: 2
+
+models:
+  - name: stg_users
+    description: "Usuarios sintéticos de Airbyte Sample Data, con columnas renombradas y tipadas. Una fila por usuario."
+    tests:
+      - dbt_expectations.expect_table_row_count_to_be_between:
+          min_value: 1
+          max_value: 1000000
+    columns:
+      - name: user_id
+        description: "Identificador del usuario en el origen (clave primaria)."
+        tests:
+          - unique
+          - not_null
+      - name: user_name
+        description: "Nombre completo del usuario."
+      - name: age
+        description: "Edad en años."
+        tests:
+          - dbt_expectations.expect_column_values_to_be_between:
+              min_value: 0
+              max_value: 120
+      - name: address
+        description: "Dirección en formato JSON (ciudad, estado, país, calle)."
+      - name: loaded_at
+        description: "Momento en que Airbyte extrajo el registro."
+
+  - name: stg_products
+    description: "Catálogo de productos (vehículos) de Sample Data. Una fila por producto."
+    columns:
+      - name: product_id
+        description: "Identificador del producto (clave primaria)."
+        tests:
+          - unique
+          - not_null
+      - name: make
+        description: "Marca del vehículo."
+      - name: model
+        description: "Modelo del vehículo."
+      - name: list_price
+        description: "Precio de lista del producto."
+        tests:
+          - dbt_expectations.expect_column_values_to_be_between:
+              min_value: 0
+
+  - name: stg_purchases
+    description: "Eventos de compra: del carrito a la compra y, si ocurre, la devolución. Una fila por compra."
+    columns:
+      - name: purchase_id
+        description: "Identificador de la compra (clave primaria)."
+        tests:
+          - unique
+          - not_null
+      - name: user_id
+        description: "Usuario que realizó la compra (referencia a stg_users)."
+        tests:
+          - not_null
+      - name: product_id
+        description: "Producto comprado (referencia a stg_products)."
+        tests:
+          - not_null
+      - name: purchased_at
+        description: "Momento de la compra. Es nulo si el producto no se llegó a comprar."
+      - name: returned_at
+        description: "Momento de la devolución. Es nulo si no hubo devolución."
